@@ -39,6 +39,10 @@
 - 🚪 **Выходы (Exfils)** (Доступные, недоступные, требующие условий)
 - 🎒 **Выброшенные рюкзаки**
 
+<img width="2560" height="1440" alt="2026-11-04_12-35-22" src="https://github.com/user-attachments/assets/11d058a8-d39e-478e-9146-7799d4da08b2" />
+<img width="2560" height="1440" alt="2026-11-04_12-38-33" src="https://github.com/user-attachments/assets/ca21b9cc-90b2-46d3-a26d-baa2a5583aad" />
+
+
 ### 🌟 Умные фильтры
 - ⭐ **Предметы из Wishlist** (Список желаний)
 - 🏆 **Предметы для Каппы**
