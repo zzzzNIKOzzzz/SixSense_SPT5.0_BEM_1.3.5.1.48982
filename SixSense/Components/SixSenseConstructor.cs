@@ -30,6 +30,7 @@ namespace SixSense.Components
 
         virtual public void Construct()
         {
+            SixSensePlugin.LogSource.LogDebug($"[SixSense] Construct() для {gameObject.name}");
             spriteGameObject = new GameObject("Sprite");
             spriteGameObject.transform.SetParent(gameObject.transform, false);
             RectTransform spriteRectTransform = spriteGameObject.AddComponent<RectTransform>();
@@ -37,6 +38,7 @@ namespace SixSense.Components
 
             spriteRenderer = spriteGameObject.AddComponent<SpriteRenderer>();
             spriteRenderer.sprite = sprite;
+            SixSensePlugin.LogSource.LogDebug($"[SixSense] Спрайт: {(sprite == null ? "NULL" : sprite.name)}");
             spriteRenderer.color = new Color(color.r, color.g, color.b, 0f);
 
             light = spriteGameObject.AddComponent<Light>();

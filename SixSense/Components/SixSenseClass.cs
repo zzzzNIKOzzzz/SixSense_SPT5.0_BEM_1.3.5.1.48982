@@ -99,14 +99,23 @@ namespace SixSense.Components
 
         private void LoadSpritesSync()
         {
-            if (LoadedSprites.Count > 0) return;
+            SixSensePlugin.LogSource.LogInfo("[SixSense] LoadSpritesSync START");
+            if (LoadedSprites.Count > 0)
+            {
+                SixSensePlugin.LogSource.LogInfo($"[SixSense] LoadSpritesSync: словарь уже содержит {LoadedSprites.Count} спрайтов, пропускаем загрузку.");
+                return;
+            }
 
             string imagesPath = Path.Combine(SixSensePlugin.PluginFolder, "images");
-            SixSensePlugin.LogSource.LogDebug($"[SixSense] Images path: {imagesPath}, exists: {Directory.Exists(imagesPath)}");
-            if (!Directory.Exists(imagesPath)) return;
+            SixSensePlugin.LogSource.LogInfo($"[SixSense] Путь к иконкам: {imagesPath}, существует: {Directory.Exists(imagesPath)}");
+            if (!Directory.Exists(imagesPath))
+            {
+                SixSensePlugin.LogSource.LogWarning("[SixSense] Папка images НЕ НАЙДЕНА!");
+                return;
+            }
 
             string[] files = Directory.GetFiles(imagesPath, "*.png");
-            SixSensePlugin.LogSource.LogDebug($"[SixSense] Found {files.Length} PNG file(s)");
+            SixSensePlugin.LogSource.LogInfo($"[SixSense] Найдено {files.Length} PNG файлов.");
 
             foreach (string file in files)
             {
@@ -115,7 +124,7 @@ namespace SixSense.Components
                     byte[] bytes = File.ReadAllBytes(file);
                     if (bytes == null || bytes.Length == 0)
                     {
-                        SixSensePlugin.LogSource.LogWarning($"[SixSense] Empty file: {file}");
+                        SixSensePlugin.LogSource.LogWarning($"[SixSense] Пустой файл: {file}");
                         continue;
                     }
 
@@ -128,12 +137,14 @@ namespace SixSense.Components
                     tex.Apply();
                     var sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
                     LoadedSprites[Path.GetFileName(file)] = sprite;
+                    SixSensePlugin.LogSource.LogInfo($"[SixSense] Загружен спрайт: {Path.GetFileName(file)}");
                 }
                 catch (Exception ex)
                 {
-                    SixSensePlugin.LogSource.LogError($"[SixSense] Sprite error {file}: {ex}");
+                    SixSensePlugin.LogSource.LogError($"[SixSense] Ошибка спрайта {file}: {ex}");
                 }
             }
+            SixSensePlugin.LogSource.LogInfo($"[SixSense] LoadSpritesSync END. Всего спрайтов: {LoadedSprites.Count}");
         }
 
         private void StartAudioLoading()
@@ -323,6 +334,7 @@ namespace SixSense.Components
 
         public static void Clear()
         {
+            SixSensePlugin.LogSource.LogDebug("[SixSense] Clear() вызван");
             if (SenseWorlds != null && SenseWorlds.Count > 0)
             {
                 var snapshot = new List<SixSenseWorld>(SenseWorlds.Values);
@@ -351,6 +363,9 @@ namespace SixSense.Components
             CooldownTime = 0f;
             Radius = 0f;
             lastDoubleClickTime = 0f;
+            LoadedSprites.Clear();
+            LoadedAudioClips.Clear();
+            SixSensePlugin.LogSource.LogDebug("[SixSense] Clear() завершён");
         }
 
         public void SenseDeadBodies()
@@ -434,7 +449,7 @@ namespace SixSense.Components
             if (Settings.ExfilLightShadows.Value && ClosestSixSenseExfil != null && ClosestSixSenseExfil.light != null) ClosestSixSenseExfil.light.shadows = LightShadows.Hard;
         }
 
-                public static SenseItemType GetSenseItemType(Type itemType)
+        public static SenseItemType GetSenseItemType(Type itemType)
         {
             if (JsonTypes.TypeTable["57864ada245977548638de91"].IsAssignableFrom(Il2CppType.From(itemType))) return SenseItemType.BuildingMaterials;
             if (JsonTypes.TypeTable["57864a66245977548f04a81f"].IsAssignableFrom(Il2CppType.From(itemType))) return SenseItemType.Electronics;

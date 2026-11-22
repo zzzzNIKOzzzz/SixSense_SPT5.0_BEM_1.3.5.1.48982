@@ -112,6 +112,7 @@ namespace SixSense.Components
                         SixSenseConstructor = SixSenseConstructorGameObject.AddComponent<SixSenseItem>();
                         SixSenseConstructor.SixSenseWorld = this;
                         SixSenseConstructor.Construct();
+                        SixSensePlugin.LogSource.LogDebug($"[SixSense] Construct вызван для {SenseWorldType}");
                         SixSenseConstructor.SetSense(observedLootItem);
                     }
                     else
@@ -135,6 +136,7 @@ namespace SixSense.Components
                             SixSenseConstructor = SixSenseConstructorGameObject.AddComponent<SixSenseContainer>();
                             SixSenseConstructor.SixSenseWorld = this;
                             SixSenseConstructor.Construct();
+                            SixSensePlugin.LogSource.LogDebug($"[SixSense] Construct вызван для {SenseWorldType}");
                             SixSenseConstructor.SetSense(lootableContainer);
                         }
                         else
