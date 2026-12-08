@@ -1,17 +1,19 @@
 # 👁️ SixSense
 
 ![SPT](https://img.shields.io/badge/SPT-5.0.0-blue?style=flat-square)
-![EFT](https://img.shields.io/badge/EFT-1.1.5.1.47510-lightgrey?style=flat-square)
+![EFT](https://img.shields.io/badge/EFT-1.3.5.1.48982-lightgrey?style=flat-square)
 ![BepInEx](https://img.shields.io/badge/BepInEx-6.0.0--be.788-orange?style=flat-square)
 ![IL2CPP](https://img.shields.io/badge/Runtime-IL2CPP-purple?style=flat-square)
 ![.NET](https://img.shields.io/badge/.NET-6.0-512BD4?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-red?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Working-brightgreen?style=flat-square)
 
-Клиентский мод для **SPT 5.0+**, который подсвечивает предметы, контейнеры, выходы и трупы.
+Клиентский мод для **SPT 5.0**, который подсвечивает предметы, контейнеры, выходы и трупы.
 Полностью на русском языке.
 
 ---
+
+## ✨✨Плагин обновлен на версию игры SPT5.0_BEM_1.3.5.1.48982✨✨
 
 ## ✨ Возможности
 
